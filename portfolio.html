@@ -234,6 +234,15 @@ footer .r{text-align:right}
   .rq img{justify-self:start;width:min(100%,360px)}
   .facts{grid-template-columns:1fr 1fr;height:auto;padding:16px 0;gap:8px 20px}
 }
+@media (orientation:portrait) and (min-width:761px) and (max-width:1100px){
+  .stage{grid-template-columns:1fr;min-height:0;gap:0}
+  .stage>div:last-child{order:-1}
+  .mp{top:calc((100vw - var(--pad) * 2) * .5625 + 104px);width:72%;height:150px}
+  .mp .xy{display:none}
+  .ttlc{padding:190px 0 10px}
+  h1{font-size:7.2vw}
+  .facts{height:auto;padding:22px 0}
+}
 @media (max-width:760px){
   :root{--tl:62px;--bar:50px}
   .bar .wrap{grid-template-columns:auto 1fr auto}
