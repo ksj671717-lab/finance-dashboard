@@ -54,7 +54,7 @@ img,video{display:block;max-width:100%}
 /* ───────── 인트로: 왼쪽 타이틀 / 오른쪽 프로그램 모니터 ───────── */
 .intro{padding-top:calc(var(--bar) + 20px)}
 .stage{position:relative;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:clamp(20px,2.6vw,40px);align-items:center;min-height:calc(100svh - var(--bar) - var(--tl) - 20px - 64px)}
-.ttlc{align-self:end;padding-bottom:clamp(8px,3vh,36px)}
+.ttlc{align-self:center}
 
 /* 헤드라인 = 선택된 타이틀 레이어 */
 .ttl{position:relative;display:inline-block;padding:18px 26px 22px 22px;border:1px solid var(--sel);animation:ttlIn 1s var(--ez) .15s both}
@@ -76,16 +76,6 @@ h1 .ln:nth-child(1) b{animation-delay:.4s}h1 .ln:nth-child(2) b{animation-delay:
 .btn:active{transform:translateY(1px) scale(.98)}
 .btn.g{background:var(--pn2);color:var(--tx);border:1px solid var(--ln2)}
 .btn.g:hover{background:#26262C}
-
-/* 모션 패스 위의 감자 */
-.mp{position:absolute;left:0;top:0;width:41%;height:42%;z-index:5;pointer-events:none}
-.mp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.mp path{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.25;stroke-dasharray:2 7;stroke-linecap:round}
-.mp rect{fill:var(--corn);stroke:#17140A;stroke-width:1}
-.mp .rd{position:absolute;left:0;top:0;will-change:transform}
-.mp .rd img{width:clamp(72px,8vw,124px);translate:-50% -60%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
-.mp .xy{position:absolute;left:0;top:0;translate:-50% calc(clamp(72px,8vw,124px) * .5);font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--tx2);background:var(--pn2);border:1px solid var(--ln2);padding:3px 8px;border-radius:3px;white-space:nowrap}
-.mp .xy b{color:var(--corn);font-weight:500}
 
 /* 프로그램 모니터 (컨트롤은 실제로 동작) */
 .mon{border-radius:8px;overflow:hidden;background:#000;border:1px solid var(--ln2)}
@@ -114,26 +104,16 @@ h2 em{font-style:normal;color:var(--corn)}
 .eb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);margin-bottom:12px}
 .eb i{width:8px;height:8px;border-radius:2px;background:var(--c,var(--corn))}
 
-/* ───────── 대표 클립: 세로 스크롤 → 가로 시퀀스 ───────── */
-.hs{position:relative;height:300vh}
-.hs .pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar) - var(--tl));display:flex;align-items:center;overflow:hidden}
-.rail{display:flex;gap:20px;padding-inline:var(--pad);will-change:transform}
-.clip{flex:none;width:min(54vw,calc((100svh - var(--bar) - var(--tl) - 120px) * 16 / 9),880px);display:block;text-align:left}
 .th{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--pn2);border:1px solid var(--ln)}
 .th img{position:absolute;inset:0 -4%;width:108%;max-width:none;height:100%;object-fit:cover;transition:transform .5s var(--ez)}
 .th .tg{position:absolute;z-index:2;left:0;top:0;padding:5px 10px 4px;border-radius:0 0 6px 0;color:#17140A;font-size:12px;font-weight:700;background:var(--c,var(--potato))}
 .th .scr{position:absolute;z-index:2;top:0;bottom:0;left:0;width:1px;background:#fff;opacity:0;pointer-events:none}
 .th .scr::before{content:"";position:absolute;left:-5px;top:0;border:5.5px solid transparent;border-top:8px solid #fff}
-.th:hover .scr,.clip:hover .scr,.card:hover .scr{opacity:1}
+.th:hover .scr,.card:hover .scr{opacity:1}
 .th .pl{position:absolute;z-index:2;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:var(--corn);display:grid;place-items:center;scale:0;transition:scale .3s var(--spring)}
 .th .pl::after{content:"";border-left:13px solid #17140A;border-block:8px solid transparent;margin-left:4px}
-.clip:hover .pl,.card:hover .pl,.clip:focus-visible .pl,.card:focus-visible .pl{scale:1}
-.clip .mt{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:14px}
-.clip strong{font-weight:800;font-size:clamp(18px,1.9vw,28px);letter-spacing:-.035em;line-height:1.3}
-.clip .ct{font-size:13px;color:var(--dim);white-space:nowrap}
-
+.card:hover .pl,.card:focus-visible .pl{scale:1}
 /* ───────── 전체 작업: 빈(bin) ───────── */
-.bin{padding-top:clamp(56px,6vw,96px)}
 .flt{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:22px}
 .flt button{font-size:14px;padding:9px 14px;border-radius:6px;background:var(--pn);color:var(--tx2);border:1px solid var(--ln);transition:.15s}
 .flt button span{font-family:var(--mono);font-size:11px;color:var(--dim);margin-left:6px}
@@ -237,9 +217,7 @@ footer .r{text-align:right}
 @media (orientation:portrait) and (min-width:761px) and (max-width:1100px){
   .stage{grid-template-columns:1fr;min-height:0;gap:0}
   .stage>div:last-child{order:-1}
-  .mp{top:calc((100vw - var(--pad) * 2) * .5625 + 104px);width:72%;height:150px}
-  .mp .xy{display:none}
-  .ttlc{padding:190px 0 10px}
+  .ttlc{padding:44px 0 10px}
   h1{font-size:7.2vw}
   .facts{height:auto;padding:22px 0}
 }
@@ -251,16 +229,11 @@ footer .r{text-align:right}
   .logo span{display:none}
   .stage{grid-template-columns:1fr;min-height:0;gap:0}
   .stage>div:last-child{order:-1}
-  .mp{top:calc((100vw - var(--pad) * 2) * .5625 + 96px);width:86%;height:104px}
-  .mp .xy{display:none}
-  .ttlc{padding:128px 0 6px}
+  .ttlc{padding:34px 0 6px}
   h1{font-size:clamp(30px,9.4vw,44px)}
   .ttl{padding:14px 16px 16px}
   .ctl{height:48px;gap:10px;padding-inline:10px}
   .facts{grid-template-columns:1fr;font-size:13px}
-  .hs{height:auto}.hs .pin{position:static;height:auto;overflow:visible;display:block}
-  .rail{flex-direction:column;gap:26px;transform:none!important}
-  .clip{width:100%}.clip .mt{flex-direction:column;gap:2px}
   .grid{gap:22px 12px}.grid.sh4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card strong{font-size:15px}
   .th .pl{scale:1;width:36px;height:36px;right:8px;bottom:8px}.th .pl::after{border-left-width:10px;border-block-width:6px}
@@ -293,11 +266,6 @@ footer .r{text-align:right}
 <!-- ══════ 인트로 ══════ -->
 <section class="intro wrap" id="intro">
   <div class="stage" id="stage">
-    <div class="mp" id="mp" aria-hidden="true">
-      <svg id="mpsvg"><path id="mppath"/><g id="mpkeys"></g></svg>
-      <div class="rd" id="rd"><img src="real_potato.png" alt=""><span class="xy" id="xy"></span></div>
-    </div>
-
     <div class="ttlc">
       <div class="ttl">
         <i class="hd"></i><i class="hd"></i><i class="hd"></i><i class="hd"></i>
@@ -324,19 +292,14 @@ footer .r{text-align:right}
 </section>
 
 <!-- ══════ 작업 ══════ -->
-<section class="sec" id="works">
-  <div class="wrap sh">
-    <div><div class="eb"><i style="--c:var(--sweet)"></i>대표 클립</div><h2>찍고, 자르고, 붙인 것들</h2></div>
-    <p>축제와 공연, 전시 현장을 기록한 하이라이트. 클립을 누르면 바로 재생됩니다.</p>
+<section class="sec wrap" id="works">
+  <div class="sh">
+    <div><div class="eb"><i style="--c:var(--sweet)"></i>작업</div><h2>찍고, 자르고, 붙인 것들</h2></div>
+    <p>축제·공연 스케치부터 홍보영상, 숏폼까지. 누르면 바로 재생됩니다.</p>
   </div>
-  <noscript><p class="wrap" style="color:var(--tx2)">작업 영상은 <a href="https://youtu.be/_r_7Vu_VG10" style="text-decoration:underline">유튜브</a>에서 보실 수 있습니다.</p></noscript>
-  <div class="hs" id="hs"><div class="pin"><div class="rail" id="rail"></div></div></div>
-
-  <div class="wrap bin" id="bin">
-    <div class="sh"><div><div class="eb"><i style="--c:var(--potato)"></i>프로젝트 빈</div><h2>전체 작업</h2></div></div>
-    <div class="flt" id="flt" role="group" aria-label="작업 분류"></div>
-    <div class="grid" id="grid"></div>
-  </div>
+  <noscript><p style="color:var(--tx2)">작업 영상은 <a href="https://youtu.be/_r_7Vu_VG10" style="text-decoration:underline">유튜브</a>에서 보실 수 있습니다.</p></noscript>
+  <div class="flt" id="flt" role="group" aria-label="작업 분류"></div>
+  <div class="grid" id="grid"></div>
 </section>
 
 <!-- ══════ 소개 ══════ -->
@@ -404,19 +367,19 @@ footer .r{text-align:right}
 /* ═══════════════════════════════════════════════════════════
    작업 목록 — 새 영상은 여기에 한 줄만 추가하면 됩니다.
    id: 유튜브 영상 ID / cat: event(행사 스케치) ad(광고·홍보) short(숏폼) timelapse(타임랩스)
-   v: 세로 영상이면 true / feat: 맨 위 '대표 클립'에 올리려면 true
+   v: 세로 영상이면 true  (목록 순서대로 화면에 나옵니다)
    ═══════════════════════════════════════════════════════════ */
 const WORKS=[
-  {id:'_r_7Vu_VG10',t:'2026 평창 효석문화제 하이라이트',label:'행사 스케치',cat:['event'],feat:true},
+  {id:'_r_7Vu_VG10',t:'2026 평창 효석문화제 하이라이트',label:'행사 스케치',cat:['event']},
   {id:'jHCoCIfqscQ',t:'2026 평창 가을축제 30초 홍보영상',label:'광고 / 행사',cat:['ad','event']},
-  {id:'3pkpkKA-3vI',t:'2026 평창 더위사냥축제 행사스케치',label:'행사 스케치',cat:['event'],feat:true},
-  {id:'WNe8-j5HEx4',t:'2026 꿈의 오케스트라 제천 하이라이트',label:'행사 스케치',cat:['event'],feat:true},
+  {id:'3pkpkKA-3vI',t:'2026 평창 더위사냥축제 행사스케치',label:'행사 스케치',cat:['event']},
+  {id:'WNe8-j5HEx4',t:'2026 꿈의 오케스트라 제천 하이라이트',label:'행사 스케치',cat:['event']},
   {id:'RoqB7CYXLWs',t:'2026 평창 효석문화제 30초 홍보영상',label:'광고 / 행사',cat:['ad','event']},
-  {id:'XhDSOE1NuZI',t:'2026 꿈의 예술단 플러스 제천 하이라이트',label:'행사 스케치',cat:['event'],feat:true},
+  {id:'XhDSOE1NuZI',t:'2026 꿈의 예술단 플러스 제천 하이라이트',label:'행사 스케치',cat:['event']},
   {id:'CdBhhTvjLus',t:'평창관광문화재단 더위사냥축제 스팟광고',label:'광고 / 행사',cat:['ad','event']},
   {id:'Bh7syhm4Hlw',t:'생일파티 하이라이트 영상 제작',label:'광고 / 상업',cat:['ad']},
   {id:'fxaK2ojYORk',t:'지자체 교육프로그램 스케치',label:'행사 스케치',cat:['event']},
-  {id:'g1vTy8AlLGo',t:'2025 제천작은미술관 행사 스케치',label:'행사 스케치',cat:['event'],feat:true},
+  {id:'g1vTy8AlLGo',t:'2025 제천작은미술관 행사 스케치',label:'행사 스케치',cat:['event']},
   {id:'xc_ufmQKIuI',t:'리모델링 타임랩스',label:'타임랩스',cat:['timelapse']},
   {id:'cf8jVY8XVf8',t:'다원예술인 홍보용 인터뷰 릴스',label:'숏폼',cat:['short'],v:true},
   {id:'X6OitFDlA_0',t:'연극배우 홍보용 인터뷰 릴스',label:'숏폼',cat:['short'],v:true},
@@ -430,12 +393,10 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p2=n=>String(n).padStart(2,'0');
 const tcode=(sec,fps=30)=>{const f=Math.floor(sec*fps),t=Math.floor(f/fps);return `00:${p2(Math.floor(t/60))}:${p2(t%60)}:${p2(f%fps)}`};
 const thumb=id=>`https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
 const yt=w=>w.v?`https://youtube.com/shorts/${w.id}`:`https://youtu.be/${w.id}`;
-const TRACK=['potato','sweet'],TNAME=['V1','V2'];
 const desk=()=>innerWidth>760;
 
 /* ── 작업 렌더 ── */
 const thumbHTML=(w,tag)=>`<span class="th">${tag||''}<img src="${thumb(w.id)}" alt="" loading="lazy" decoding="async"><i class="scr"></i><i class="pl"></i></span>`;
-$('#rail').innerHTML=WORKS.filter(w=>w.feat).map((w,i)=>`<a class="clip" href="${yt(w)}" data-id="${w.id}">${thumbHTML(w,`<span class="tg" style="--c:var(--${TRACK[i%2]})">${TNAME[i%2]} · 클립 ${p2(i+1)}</span>`)}<span class="mt"><strong>${w.t}</strong><span class="ct">${w.label}</span></span></a>`).join('');
 
 const count=k=>k=='all'?WORKS.length:WORKS.filter(w=>w.cat.includes(k)).length;
 $('#flt').innerHTML=FILTERS.map(([k,n],i)=>`<button data-k="${k}" aria-pressed="${i==0}">${n}<span>${count(k)}</span></button>`).join('')+`<i class="sp"></i><button data-k="photo" aria-pressed="false">사진</button>`;
@@ -477,26 +438,10 @@ sk.addEventListener('pointerdown',e=>{seek(e.clientX);sk.setPointerCapture(e.poi
 sk.addEventListener('pointerup',()=>sk.onpointermove=null);
 sk.addEventListener('keydown',e=>{if(e.key=='ArrowRight')reel.currentTime+=5;if(e.key=='ArrowLeft')reel.currentTime-=5});
 
-/* ── 감자 모션 패스 ── */
-const mp=$('#mp'),mppath=$('#mppath'),mpkeys=$('#mpkeys'),rd=$('#rd'),xy=$('#xy'),mon=$('#mon'),stage=$('#stage');
-const PTS=[[.1,.62],[.24,.02],[.44,.98],[.58,.52],[.78,-.02],[.93,.44]]; // 정규화 좌표 (시작, 제어점…)
-let plen=0,keys=[];
-function buildPath(){const W=mp.clientWidth,H=mp.clientHeight,P=PTS.map(([x,y])=>[x*W,y*H]);
-  mppath.setAttribute('d',`M${P[0]} C${P[1]} ${P[2]} ${P[3]} S${P[4]} ${P[5]}`);plen=mppath.getTotalLength();
-  keys=[0,.52,1];mpkeys.innerHTML=keys.map(k=>{const p=mppath.getPointAtLength(k*plen);return `<rect x="${p.x-4.5}" y="${p.y-4.5}" width="9" height="9" transform="rotate(45 ${p.x} ${p.y})"/>`}).join('')}
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function potato(now){ // 키프레임 사이를 이지 인·아웃으로 왕복
-  const T=9000,ph=(now%T)/T,fw=ph<.5,u=fw?ph*2:(1-ph)*2;      // 0→1→0
-  const seg=u<.5?0:1,lu=ease(cl((u-seg*.5)/.5)),k=keys[seg]+(keys[seg+1]-keys[seg])*lu;
-  const p=mppath.getPointAtLength(k*plen),q=mppath.getPointAtLength(cl(k+.01)*plen);
-  const tilt=cl((q.y-p.y)*.9,-9,9)*(fw?1:-1);
-  rd.style.transform=`translate(${p.x}px,${p.y}px)`;rd.firstElementChild.style.rotate=tilt.toFixed(1)+'deg';
-  const m=stage.getBoundingClientRect(),r=mp.getBoundingClientRect();
-  xy.innerHTML=`위치 <b>${Math.round((r.left-m.left+p.x)/m.width*1920)}</b>, <b>${Math.round((r.top-m.top+p.y)/m.height*1080)}</b>`;
-}
+const mon=$('#mon');
 
 /* ── 하단 타임라인: 페이지 구조에서 클립을 만든다 ── */
-const tlb=$('#tlb'),rows=$$('.tl .row'),ruler=$('#ruler'),ph=$('#ph'),tc=$('#tc'),hs=$('#hs'),rail=$('#rail');
+const tlb=$('#tlb'),rows=$$('.tl .row'),ruler=$('#ruler'),ph=$('#ph'),tc=$('#tc');
 const SECS=[['#intro','인트로'],['#works','작업'],['#about','소개'],['#crew','크루'],['#contact','문의']];
 const topY=el=>el.getBoundingClientRect().top+scrollY;
 function buildTL(){
@@ -508,10 +453,7 @@ function buildTL(){
     k(1,a,b,'potato',name,sel)                                         // V1 감자: 섹션
   });
   for(let i=1;i<10;i++){const s=document.createElement('span');s.textContent=tcode(i*3).slice(3,8);s.style.left=i*10+'%';ruler.appendChild(s)}
-  if(desk()){const a=pos(topY(hs)),b=pos(topY(hs)+hs.offsetHeight),n=rail.children.length; // V2 고구마: 대표 클립
-    for(let i=0;i<n;i++)k(0,a+(b-a)*i/n,a+(b-a)*(i+1)/n,'sweet',`클립 ${p2(i+1)}`,'#works')}
-  else k(0,pos(topY(hs)),pos(topY($('#bin'))),'sweet','대표 클립','#works');
-  k(0,pos(topY($('#bin'))),pos(topY($('#about'))),'sweet','전체 작업','#bin');
+  k(0,pos(topY($('#works'))),pos(topY($('#about'))),'sweet',`작업 ${WORKS.length}편`,'#works');  // V2 고구마: 작업 목록
   k(2,0,100,'corn','',null,true);                                      // A1 강냉이: 사운드
   $$('main h1, main h2').forEach(h=>{const a=pos(topY(h));k(3,a,a+2.2,'leaf','')}); // GFX 메밀꽃: 타이틀
 }
@@ -522,13 +464,10 @@ tlb.addEventListener('click',e=>{if(e.target.closest('a.k'))return;const r=tlb.g
 function frame(now){
   const max=document.documentElement.scrollHeight-innerHeight,p=max>0?cl(scrollY/max):0;
   ph.style.transform=`translateX(${p*(tlb.clientWidth-1)}px)`;tc.textContent=tcode(p*30);
-  if(desk()){const pin=hs.firstElementChild,q=cl(-(hs.getBoundingClientRect().top-pin.offsetTop+0-parseFloat(getComputedStyle(pin).top))/(hs.offsetHeight-pin.offsetHeight));
-    rail.style.transform=`translateX(${-q*Math.max(0,rail.scrollWidth-innerWidth)}px)`}
   if(reel.duration){vt.textContent=tcode(reel.currentTime);sk.style.setProperty('--p',reel.currentTime/reel.duration);sk.setAttribute('aria-valuenow',reel.currentTime.toFixed(1))}
-  if(plen&&!matchMedia('(prefers-reduced-motion:reduce)').matches)potato(now);
   requestAnimationFrame(frame);
 }
-function layout(){buildPath();buildTL();if(matchMedia('(prefers-reduced-motion:reduce)').matches)potato(2600)}
+function layout(){buildTL()}
 layout();addEventListener('resize',layout);addEventListener('load',layout);document.fonts?.ready.then(layout);
 requestAnimationFrame(frame);
 
